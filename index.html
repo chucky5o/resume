@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dexter Smith — Resume</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+     /* Modern Color Palette */
+     :root {
+         --primary: #6c63ff;
+         --secondary: #4a45b1;
+         --accent: #ff6584;
+         --dark: #2d3748;
+         --light: #f8f9fa;
+         --gray: #a0aec0;
+         --light-gray: #edf2f7;
+         --white: #ffffff;
+         --bg: #f5f7ff;
+         --text: #2d3748;
+         --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+         --transition: all 0.3s ease;
+     }
+
+     /* Dark mode override via checkbox hack */
+     .theme-toggle:checked ~ .page {
+       --bg: #0f172a;
+       --text: #e2e8f0;
+       --white: #0b1220;
+       --light-gray: #182038;
+       --gray: #94a3b8;
+       --primary: #7c74ff;
+       --secondary: #5a55c9;
+       --accent: #ff7a98;
+       --box-shadow: 0 10px 30px rgba(0,0,0,.35);
+     }
+
+     /* Base Styles */
+     * { margin: 0; padding: 0; box-sizing: border-box; }
+     html { scroll-behavior: smooth; }
+     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--text); background-color: var(--bg); padding: 2rem 0; }
+     .container { max-width: 1200px; margin: 0 auto; background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+
+     /* Top Nav */
+     .topnav { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(120%) blur(8px); background: rgba(255,255,255,0.6); border-bottom: 1px solid rgba(0,0,0,0.06); }
+     .theme-toggle:checked ~ .page .topnav { background: rgba(11,18,32,0.6); border-bottom-color: rgba(255,255,255,0.06); }
+     .topnav .inner { max-width: 1200px; margin: 0 auto; padding: .6rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+     .nav-links { display: flex; gap: .8rem; flex-wrap: wrap; }
+     .nav-links a { color: var(--text); text-decoration: none; font-weight: 600; padding: .4rem .7rem; border-radius: 8px; transition: var(--transition); }
+     .nav-links a:hover { background: var(--light-gray); }
+     .mode { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; color: var(--text); }
+     .switch { position: relative; width: 44px; height: 24px; background: var(--light-gray); border-radius: 999px; transition: var(--transition); }
+     .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: var(--white); border-radius: 50%; transition: var(--transition); box-shadow: var(--box-shadow); }
+     .theme-toggle:checked ~ .page .switch { background: #1f2937; }
+     .theme-toggle:checked ~ .page .switch::after { transform: translateX(20px); }
+
+     /* Header Styles */
+     header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; background-size: 200% 200%; animation: gradientShift 12s ease infinite; }
+     .profile { display: flex; align-items: center; gap: 2rem; flex: 1; min-width: 300px; }
+     .profile-img { width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 5px solid rgba(255, 255, 255, 0.2); box-shadow: var(--box-shadow); }
+     .profile-img img { width: 100%; height: 100%; object-fit: cover; }
+     .profile-info h1 { font-size: 2.2rem; margin-bottom: 0.5rem; font-weight: 800; letter-spacing: 0.3px; }
+     .title { font-size: 1rem; color: rgba(255, 255, 255, 0.95); margin-bottom: 1rem; max-width: 720px; }
+     .social-links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+     .social-links a { color: white; background: rgba(255, 255, 255, 0.2); padding: 0.5rem 0.75rem; border-radius: 999px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: var(--transition); font-size: 0.9rem; }
+     .social-links a i { font-size: 0.95rem; }
+     .social-links a:hover { background: var(--accent); transform: translateY(-2px); }
+     .contact-info { display: flex; flex-direction: column; justify-content: center; gap: 0.6rem; background: rgba(255, 255, 255, 0.1); padding: 1.2rem 1.5rem; border-radius: 10px; backdrop-filter: blur(10px); min-width: 260px; }
+     .contact-info p { display: flex; align-items: center; gap: 0.8rem; font-size: 0.95rem; }
+     .contact-info i { color: var(--accent); width: 20px; text-align: center; }
+     .download { margin-top: 0.8rem; }
+     .download a { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent); color: white; text-decoration: none; padding: 0.6rem 0.9rem; border-radius: 8px; box-shadow: var(--box-shadow); transition: var(--transition); font-weight: 600; }
+     .download a:hover { transform: translateY(-2px); }
+
+     /* Main Content */
+     main { padding: 3rem 2.5rem; }
+     h2 { color: var(--secondary); margin-bottom: 1.2rem; font-size: 1.6rem; position: relative; display: inline-flex; align-items: center; gap: .6rem; }
+     h2::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 50px; height: 4px; background: var(--accent); border-radius: 2px; }
+     h2 i { color: var(--accent); font-size: 1.05em; }
+     .about { margin-bottom: 2.2rem; max-width: 1000px; }
+     .about p { font-size: 1.05rem; line-height: 1.8; color: #2d3748; background: #ffffff; padding: 1rem 1.2rem; border: 1px solid #e2e8f0; border-radius: 12px; }
+     .main-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+     /* Experience */
+     .experience { margin-bottom: 2rem; }
+     .timeline { position: relative; padding-left: 2rem; }
+     .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--light-gray); border-radius: 2px; }
+     .timeline-item { position: relative; padding: 1.2rem 1.2rem 1.6rem 2rem; margin-bottom: 1.2rem; transition: transform .25s ease, box-shadow .25s ease, background .3s ease, border-color .3s ease; background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(255,101,132,0.08)); border: 1px solid rgba(108,99,255,0.15); border-radius: 12px; }
+     .timeline-item:last-child { margin-bottom: 0; padding-bottom: 0; }
+     .timeline-item::before { content: ''; position: absolute; left: -9px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--primary); border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--primary); z-index: 1; }
+     .timeline-item h3 { color: var(--text); margin-bottom: 0.2rem; font-size: 1.15rem; }
+     .timeline-item h3::before { content: "\f0b1"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: var(--primary); margin-right: .5rem; }
+     .company { color: var(--primary); font-weight: 700; margin-bottom: 0.4rem; display: block; }
+     .date { color: var(--gray); font-size: 0.9rem; margin-bottom: 0.6rem; display: block; }
+     .timeline-item ul { padding-left: 1.2rem; }
+     .timeline-item li { margin-bottom: 0.45rem; color: #4a5568; position: relative; }
+     .timeline-item li::before { content: "\f058"; font-family: "Font Awesome 6 Free"; font-weight: 900; color: var(--accent); display: inline-block; width: 1.1em; margin-left: -1.1em; }
+
+     .timeline-item:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+
+     /* Skills */
+     .skills { margin-bottom: 2.2rem; }
+     .skill-category { margin-bottom: 1.2rem; }
+     .skill-category h3 { color: var(--dark); font-size: 1.05rem; margin-bottom: 0.8rem; position: relative; display: inline-block; }
+     .skill { margin-bottom: 1rem; }
+     .skill span { display: block; margin-bottom: 0.45rem; font-weight: 600; color: #4a5568; }
+     .skill-bar { height: 8px; background: var(--light-gray); border-radius: 4px; overflow: hidden; }
+     .skill-level { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 4px; width: 0; animation: fill 1.4s ease-out forwards; }
+     .skill:nth-child(1) .skill-level { animation-delay: .1s; }
+     .skill:nth-child(2) .skill-level { animation-delay: .2s; }
+     .skill:nth-child(3) .skill-level { animation-delay: .3s; }
+     .skill:nth-child(4) .skill-level { animation-delay: .4s; }
+     .skill:nth-child(5) .skill-level { animation-delay: .5s; }
+
+     /* Education */
+     .education-item { background: var(--light-gray); padding: 1.2rem; border-radius: 10px; margin-bottom: 1rem; transition: var(--transition); }
+     .education-item:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); }
+     .education-item h3 { color: var(--dark); margin-bottom: 0.25rem; font-size: 1.05rem; }
+     .university { color: var(--primary); font-weight: 700; margin-bottom: 0.4rem; display: block; }
+
+     /* Footer */
+     footer { text-align: center; padding: 1.2rem; background: var(--light-gray); color: var(--gray); font-size: 0.9rem; }
+
+     /* Responsive */
+     @media (max-width: 992px) { .main-content { grid-template-columns: 1fr; gap: 2rem; } header { flex-direction: column; } .profile { flex-direction: column; text-align: center; } .social-links { justify-content: center; } .contact-info { width: 100%; } }
+     @media (max-width: 768px) { body { padding: 1rem; } .container { border-radius: 10px; } header, main { padding: 1.5rem; } .profile-info h1 { font-size: 1.9rem; } h2 { font-size: 1.4rem; } }
+
+     /* Print styles */
+     @media print {
+       body { background: #fff; padding: 0; color: #111; font-size: 12pt; }
+       .topnav { display: none !important; }
+       .container { max-width: 100%; border-radius: 0; box-shadow: none; }
+       header { color: #111; background: #fff; border-bottom: 2px solid #ddd; }
+       .title { color: #333; }
+       .contact-info { background: transparent; padding: 0; backdrop-filter: none; }
+       .download, .social-links a { display: none !important; }
+       .main-content { display: block; }
+       .left-column, .right-column { width: 100%; }
+       h2 { color: #111; }
+       h2::after { background: #333; }
+       .about p { color: #111; background: transparent; border: none; padding: 0; }
+       .timeline::before { background: #ddd; }
+       .timeline-item { break-inside: avoid; page-break-inside: avoid; background: transparent; border: 0; box-shadow: none; padding-left: 2rem; }
+       .timeline-item::before { box-shadow: none; border-color: #fff; }
+       .education-item { break-inside: avoid; page-break-inside: avoid; background: transparent; box-shadow: none; border: 0; padding: 0; }
+       .skills .skill { break-inside: avoid; page-break-inside: avoid; }
+       .skill-bar { background: #e5e7eb; }
+       .skill-level { background: #111; }
+       a { color: #111 !important; text-decoration: underline !important; }
+       a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 10pt; color: #555; }
+       a[href^="mailto:"]::after { content: " (" attr(href) ")"; font-size: 10pt; color: #555; }
+       footer { padding: 0.5rem 0; border-top: 1px solid #ddd; }
+       /* Page breaks to structure the printout */
+       #experience { page-break-before: auto; }
+       #skills { page-break-before: always; }
+       #teaching { page-break-before: always; }
+       #education { page-break-before: auto; }
+       @page { margin: 14mm; }
+     }
+
+     /* Keyframes */
+     @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+     @keyframes fill { from { width: 0; } to { width: var(--level, 100%); } }
+     @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+     .social-links a:hover i, h2 i:hover { animation: bounce .6s ease; }
+    </style>
+</head>
+<body>
+    <!-- Dark mode toggle (CSS-only) -->
+    <input type="checkbox" id="theme-toggle" class="theme-toggle" hidden>
+    <div class="page">
+    <nav class="topnav">
+      <div class="inner">
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#teaching">Teaching</a>
+          <a href="#education">Education</a>
+        </div>
+        <label for="theme-toggle" class="mode" title="Toggle dark mode">
+          <span>Theme</span>
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+    </nav>
+    <div class="container">
+        <header>
+            <div class="profile">
+                <div class="profile-img">
+                    <img src="headshot.jpg" alt="Dexter Smith Profile Picture">
+                </div>
+                <div class="profile-info">
+                    <h1>Dexter Smith</h1>
+                    <p class="title">Distinguished Application Security Executive · Secure SDLC · Offensive Security · DevSecOps · Educator</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/dexter-smith-4418b2172/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        <a href="https://github.com/chucky5o" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i> GitHub</a>
+                    </div>
+                    <div class="download">
+                        <a href="resume.pdf" download>
+                            <i class="fas fa-download"></i> Download Resume (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-info">
+                <p><i class="fas fa-envelope"></i> <a href="mailto:dexter-smith@outlook.com" style="color:inherit; text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,0.6);">dexter-smith@outlook.com</a></p>
+                <p><i class="fas fa-briefcase"></i> Walmart Global Tech</p>
+                <p><i class="fas fa-graduation-cap"></i> John Jay College (CUNY)</p>
+                <p><i class="fas fa-map-marker-alt"></i> Bentonville, Arkansas, United States</p>
+            </div>
+        </header>
+
+        <main>
+            <section class="about" id="about">
+                <h2><i class="fa-solid fa-user-shield" aria-hidden="true"></i> About</h2>
+                <p>Technical executive driving enterprise application security strategy and execution. I define the operating model, governance, and standardized engineering patterns that embed security into software delivery at scale. My focus areas include secure‑by‑default platform capabilities, policy‑as‑code guardrails across CI/CD, and risk‑based prioritization grounded in runtime reachability and measurable KPIs. I partner cross‑functionally with platform engineering, AI security, and developer experience to uplift engineering practices, reduce risk 10–15%, and accelerate delivery without compromising security.</p>
+            </section>
+
+            <div class="main-content">
+                <div class="left-column">
+                    <section class="experience" id="experience">
+                        <h2><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Experience</h2>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h3>Distinguished, Application Security Engineer</h3>
+                                <p class="company">Walmart Global Tech</p>
+                                <p class="date">Jun 2025 – Present · Bentonville, AR</p>
+                                <ul>
+                                    <li>Define and drive the strategic roadmap for secure application development with Platform, AI Security, Developer Engagement, and Security Tooling teams.</li>
+                                    <li>Modernize CI/CD with automated guardrails and policy-as-code to enable compliant, secure delivery.</li>
+                                    <li>Accelerate adoption of AI/LLM guardrails and advanced SCA/SAST/DAST scanning to strengthen secure-by-default practices.</li>
+                                    <li>Establish program KPIs and standardized engineering patterns with governance controls that reduce developer friction and improve remediation outcomes.</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item">
+                                <h3>VP, Application Security Architecture and Engineering</h3>
+                                <p class="company">Nomura</p>
+                                <p class="date">Mar 2023 – Jul 2025 · New York, NY · Hybrid</p>
+                                <ul>
+                                    <li>Integrated SAST/DAST/SCA and developer enablement into the SDLC, improving policy conformance by ~12%.</li>
+                                    <li>Reduced vulnerability backlog by ~10–15% via threat modeling, secure coding standards, and risk-based controls.</li>
+                                    <li>Implemented secure CI/CD guardrails and policy-as-code, reducing lead time for change by ~11% without sacrificing coverage.</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item">
+                                <h3>Vice President, Offensive Security Programs</h3>
+                                <p class="company">MUFG</p>
+                                <p class="date">Dec 2021 – Mar 2023</p>
+                                <ul>
+                                    <li>Led global offensive security initiatives across Pen Testing, DAST, and Red Team; reduced high-risk findings by ~13% through prioritized remediation.</li>
+                                    <li>Directed testing across network, infrastructure, cloud, and applications, improving time-to-validate fixes by ~10%.</li>
+                                    <li>Established vendor security validation and risk-based assessment processes, increasing coverage across critical systems by ~15%.</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item">
+                                <h3>Adjunct Professor</h3>
+                                <p class="company">Bergen Community College</p>
+                                <p class="date">Jan 2022 – Present · Paramus, NJ</p>
+                                <ul>
+                                    <li>Teach INF 102 — an introduction to computing covering hardware, software, networking, and programming fundamentals.</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item">
+                                <h3>Adjunct Professor</h3>
+                                <p class="company">John Jay College (CUNY)</p>
+                                <p class="date">Aug 2022 – Dec 2024 · New York, NY</p>
+                                <ul>
+                                    <li>Delivered graduate courses in Architecture of Operating Systems (FCM 710) and Digital Forensics Application (FCM 753); taught Computer Networks, Programming Languages, and Computer Fundamentals.</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item">
+                                <h3>Lead Security Solutions Engineer</h3>
+                                <p class="company">Madison Square Garden Entertainment Corp.</p>
+                                <p class="date">Jul 2021 – Dec 2021 · New York, NY</p>
+                                <ul>
+                                    <li>Developed security baselines and policies using Infrastructure as Code to improve automation and assurance.</li>
+                                    <li>Advised engineering teams on vulnerability remediation and secure configuration across cloud and on‑prem environments.</li>
+                                    <li>Drove adoption of security frameworks and secure development best practices aligned to business objectives.</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item">
+                                <h3>Senior Security Program Manager</h3>
+                                <p class="company">Outreach</p>
+                                <p class="date">Dec 2020 – Jun 2021</p>
+                                <ul>
+                                    <li>Designed and implemented a security governance framework for multi‑cloud environments (AWS, Azure, GCP).</li>
+                                    <li>Led automation of security processes to improve resiliency, efficiency, and response times.</li>
+                                    <li>Partnered with the CISO and cross‑functional teams to drive program strategy and risk management.</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item">
+                                <h3>Director, Information Security Architect</h3>
+                                <p class="company">Lincoln Center for the Performing Arts</p>
+                                <p class="date">Jan 2020 – Dec 2020 · New York, NY</p>
+                                <ul>
+                                    <li>Established security governance and risk management framework aligned to regulatory requirements.</li>
+                                    <li>Led security gap assessments and automated reporting to strengthen control coverage.</li>
+                                    <li>Provided technical guidance on secure architecture, DevSecOps, and risk mitigation.</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item">
+                                <h3>Assistant Director, Security Engineer</h3>
+                                <p class="company">Lincoln Center for the Performing Arts</p>
+                                <p class="date">Sep 2017 – Jan 2020</p>
+                                <ul>
+                                    <li>Managed vulnerability management lifecycle and remediation workflows integrated with ticketing.</li>
+                                    <li>Administered SIEM and endpoint protections to detect and respond to threats.</li>
+                                    <li>Secured Microsoft 365 environments with strong identity, access, and baseline controls.</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item">
+                                <h3>Manager, Office 365 Engineer</h3>
+                                <p class="company">Lincoln Center for the Performing Arts</p>
+                                <p class="date">Oct 2015 – Nov 2017 · New York, NY</p>
+                                <ul>
+                                    <li>Engineered and operated enterprise collaboration and identity services with a focus on security and compliance.</li>
+                                    <li>Implemented governance and configuration baselines for productivity platforms.</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item">
+                                <h3>Coordinator, IT Support Services</h3>
+                                <p class="company">Lincoln Center for the Performing Arts</p>
+                                <p class="date">Sep 2013 – Oct 2015 · New York, NY</p>
+                                <ul>
+                                    <li>Led end‑user support operations and service delivery improvements for enterprise IT.</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item">
+                                <h3>Desktop Support Specialist</h3>
+                                <p class="company">NYC Department of Education</p>
+                                <p class="date">Jan 2012 – Aug 2013 · Brooklyn, NY</p>
+                                <ul>
+                                    <li>Provided desktop support and endpoint hardening for a large, distributed user base.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="right-column">
+                    <section class="skills" id="skills">
+                        <h2><i class="fa-solid fa-gear" aria-hidden="true"></i> Skills</h2>
+                        <div class="skill-category">
+                            <h3>Security Leadership & Programs</h3>
+                            <div class="skill">
+                                <span>Application Security Program Leadership</span>
+                                <div class="skill-bar"><div class="skill-level" style="--level:95%"></div></div>
+                            </div>
+                            <div class="skill">
+                                <span>Secure SDLC · CI/CD Guardrails</span>
+                                <div class="skill-bar"><div class="skill-level" style="--level:92%"></div></div>
+                            </div>
+                            <div class="skill">
+                                <span>Developer Enablement · Governance & Controls</span>
+                                <div class="skill-bar"><div class="skill-level" style="--level:90%"></div></div>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h3>Technical Domains</h3>
+                            <div class="skill">
+                                <span>Threat Modeling · Secure Design</span>
+                                <div class="skill-bar"><div class="skill-level" style="width: 90%"></div></div>
+                            </div>
+                            <div class="skill">
+                                <span>Static & Dynamic Testing (SAST/DAST) · Software Composition Analysis (SCA)</span>
+                                <div class="skill-bar"><div class="skill-level" style="--level:88%"></div></div>
+                            </div>
+                            <div class="skill">
+                                <span>Runtime Reachability · Risk-Based Triage</span>
+                                <div class="skill-bar"><div class="skill-level" style="--level:86%"></div></div>
+                            </div>
+                            <div class="skill">
+                                <span>Infrastructure as Code (IaC) Security · Policy-as-Code</span>
+                                <div class="skill-bar"><div class="skill-level" style="width: 86%"></div></div>
+                            </div>
+                            <div class="skill">
+                                <span>Software Supply Chain Security · SBOM</span>
+                                <div class="skill-bar"><div class="skill-level" style="--level:84%"></div></div>
+                            </div>
+                            <div class="skill">
+                                <span>Cloud Security · Containers · Kubernetes</span>
+                                <div class="skill-bar"><div class="skill-level" style="--level:85%"></div></div>
+                            </div>
+                            <div class="skill">
+                                <span>Red Team · Penetration Testing</span>
+                                <div class="skill-bar"><div class="skill-level" style="--level:83%"></div></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="education" id="teaching">
+                        <h2><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Teaching</h2>
+                        <div class="education-item">
+                            <h3>John Jay College (CUNY) — FCM Graduate Program (700‑level)</h3>
+                            <p class="university">Graduate program sequence in digital forensics and cybersecurity (FCM 7xx series).</p>
+                        </div>
+                        <div class="education-item">
+                            <h3>FCM 710 — Architecture of Operating Systems (Graduate)</h3>
+                            <p class="university">John Jay College (CUNY) — FCM Graduate Program</p>
+                            <p>Operating system internals: processes, memory management, scheduling, concurrency, and security primitives. Outcomes: evaluate and implement secure OS mechanisms.</p>
+                        </div>
+                        <div class="education-item">
+                            <h3>FCM 753 — Digital Forensics Application (Graduate)</h3>
+                            <p class="university">John Jay College (CUNY) — FCM Graduate Program</p>
+                            <p>Evidence acquisition, chain of custody, filesystem and memory analysis, reporting, and methodology. Outcomes: conduct sound, defensible forensic investigations.</p>
+                        </div>
+                        <div class="education-item">
+                            <h3>FCM 742 — Network Security (Graduate)</h3>
+                            <p class="university">John Jay College (CUNY) — FCM Graduate Program</p>
+                            <p>Network security principles and practice: protocols, segmentation, secure architectures, detection, and response. Outcomes: design and evaluate resilient network defenses.</p>
+                        </div>
+                        <div class="education-item">
+                            <h3>INF 102 — Introduction to Computing (Undergraduate)</h3>
+                            <p class="university">Bergen Community College</p>
+                            <p>Computing fundamentals: hardware and software concepts, basic networking, and introductory programming. Outcomes: build foundational literacy across modern computing systems.</p>
+                        </div>
+                    </section>
+
+                    <section class="education" id="education">
+                        <h2><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education</h2>
+                        <div class="education-item">
+                            <h3>Master of Science (MS), Cybersecurity and Digital Forensics</h3>
+                            <p class="university">John Jay College (CUNY)</p>
+                        </div>
+                        <div class="education-item">
+                            <h3>Bachelor of Science (BS), Computer Science</h3>
+                            <p class="university">John Jay College (CUNY)</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Dexter Smith · Last updated: Sep 28, 2025</p>
+        </footer>
+    </div>
+    </div>
+    </body>
+    </html>
